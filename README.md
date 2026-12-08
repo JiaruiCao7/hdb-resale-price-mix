@@ -35,3 +35,15 @@ I'm using HDB's public resale transactions registered from January 2017 onwards.
 | Original filename | `ResaleflatpricesbasedonregistrationdatefromJan2017onwards.csv` |
 | Download date | 08 Dec 2026 |
 | SHA-256 | 12A3AD2CD605932CD97D83F74D686FEC25F4430E5DE0DB3E1247C4665D5BC017 |
+
+## How to run
+
+## How to run
+
+Download the HDB resale CSV from the data source above and place it in the repository folder. From that folder, run:
+
+```bash
+python day1_check.py "ResaleflatpricesbasedonregistrationdatefromJan2017onwards.csv"
+```
+
+The script prints the file's SHA-256 checksum, checks the quarterly medians for Bedok and Tampines, and summarises Bedok sales by year and flat type. If the checksum differs from the one above, you're using a different copy of the source file. The script will still run.
