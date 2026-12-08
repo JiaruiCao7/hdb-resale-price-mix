@@ -2,7 +2,13 @@
 
 If five-room flats accounted for a larger share of sales in Bedok in 2025, the town's average resale price could rise even if prices stayed the same within each flat type. What would the 2025 average look like if three-, four- and five-room flats had sold in the same proportions as in 2024?
 
-I've downloaded the public transaction data. My first step is to check the figures for Bedok before applying the same calculation to other towns.
+## Findings
+
+Average resale prices rose under both measures in 23 of the 24 towns that met the sales-count threshold. Geylang was the only town where prices fell under both measures. Changes in the mix of flats sold made the observed change higher in 12 towns and lower in the other 12.
+
+Toa Payoh had the largest gap. Its average price rose by 14.26%, compared with 9.86% at the 2024 mix. Four- and five-room flats made up a larger share of sales in 2025. The change in mix added S$29,239 to the average relative to the fixed-mix comparison. In Bedok, the share of five-room sales fell from 20.32% to 15.85%, and the observed increase was 6.53%, compared with 7.99% at the 2024 mix.
+
+![Actual and fixed-mix resale price growth across 24 HDB towns](figures/hdb_price_growth_by_town.png)
 
 ## Method
 
@@ -16,15 +22,13 @@ The comparison covers three-, four- and five-room flats registered for resale be
 
 Subtracting the 2024 average from the fixed-mix average gives the change in price when the sales mix stays fixed. Subtracting the fixed-mix average from the actual 2025 average gives the contribution from the shift in sales shares. The two amounts should add up to the town's total change in Singapore dollars.
 
-## First check
-
-The first check uses HDB's published median prices for four-room flats in the last quarter of 2025. The figures to check against are S$580,000 in Bedok and S$655,000 in Tampines. If my medians differ, I'll check which sales HDB excludes and whether rounding to the nearest hundred dollars explains the gap. [HDB quarterly median prices, Q4 2025](https://www.hdb.gov.sg/-/media/doc/SCEG/20260123-4Q2025RPI/AnnexC.pdf)
-
-## Planned results
-
-The SQL summary will show each town's price changes alongside its sales counts. I'll flag towns where any of the three flat types had fewer than 20 sales in either year. If a flat type had no sales in one year, I'll leave the fixed-mix comparison unpublished for that town.
+Each town in the comparison chart had at least 20 sales in each flat type in both years. Bukit Timah and Pasir Ris fell below this threshold. The [town summary](results/town_price_mix.csv) retains those rows and flags their sample size. The [flat-type breakdown](results/town_flat_type_sales.csv) shows the counts, prices and shares behind the comparison.
 
 Even within one flat type, the homes sold can differ in floor area, storey and remaining lease. A change in the four-room average tells me about the homes that sold that year. Estimating how much an individual flat gained in value would take a different analysis.
+
+## Data checks
+
+The source snapshot contains 52,916 valid transactions across all 24 months in 2024 and 2025. I checked the four-room median for the last quarter of 2025 in two towns. Tampines matched HDB at S$655,000. Bedok came to S$582,500 in the transaction file, compared with S$580,000 in the published table. The reason for the S$2,500 gap is still open. [HDB quarterly median prices, Q4 2025](https://www.hdb.gov.sg/-/media/doc/SCEG/20260123-4Q2025RPI/AnnexC.pdf)
 
 ## Data
 
@@ -38,10 +42,11 @@ I'm using HDB's public resale transactions registered from January 2017 onwards.
 
 ## How to run
 
-Download the HDB resale CSV from the data source above and place it in the repository folder. From that folder, run:
+Use Python 3.9 or later. Both scripts use the standard library. Download the CSV linked above, place it in the repository folder and run these commands from that folder.
 
 ```bash
 python day1_check.py "ResaleflatpricesbasedonregistrationdatefromJan2017onwards.csv"
+python analyze_price_mix.py "ResaleflatpricesbasedonregistrationdatefromJan2017onwards.csv" --output-dir results
 ```
 
-The script prints the file's SHA-256 checksum, checks the quarterly medians for Bedok and Tampines, and summarises Bedok sales by year and flat type. If the checksum differs from the one above, you're using a different copy of the source file. The script will still run.
+The first command checks the source snapshot and prints the quarterly medians and the Bedok summary. The second writes the town comparison and flat-type breakdown to `results/`. If the source checksum differs, the scripts report the difference and continue with the file you supplied.
