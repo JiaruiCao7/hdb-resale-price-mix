@@ -33,5 +33,5 @@ I'm using HDB's public resale transactions registered from January 2017 onwards.
 | Source file detail | Value |
 |---|---|
 | Original filename | `ResaleflatpricesbasedonregistrationdatefromJan2017onwards.csv` |
-| Download date | To be confirmed |
-| SHA-256 | To be calculated from the downloaded CSV |
+| Download date | 08 Dec 2026 |
+| SHA-256 | 12A3AD2CD605932CD97D83F74D686FEC25F4430E5DE0DB3E1247C4665D5BC017 |
