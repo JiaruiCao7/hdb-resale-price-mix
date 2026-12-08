@@ -38,8 +38,6 @@ I'm using HDB's public resale transactions registered from January 2017 onwards.
 
 ## How to run
 
-## How to run
-
 Download the HDB resale CSV from the data source above and place it in the repository folder. From that folder, run:
 
 ```bash
