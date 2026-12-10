@@ -28,7 +28,7 @@ Even within one flat type, the homes sold can differ in floor area, storey and r
 
 ## Data checks
 
-The source snapshot contains 52,916 valid transactions across all 24 months in 2024 and 2025. I checked the four-room median for the last quarter of 2025 in two towns. Tampines matched HDB at S$655,000. Bedok came to S$582,500 in the transaction file, compared with S$580,000 in the published table. The reason for the S$2,500 gap is still open. [HDB quarterly median prices, Q4 2025](https://www.hdb.gov.sg/-/media/doc/SCEG/20260123-4Q2025RPI/AnnexC.pdf)
+The source snapshot contains 52,916 valid transactions across all 24 months in 2024 and 2025. I checked the four-room median for the last quarter of 2025 in two towns. Tampines matched HDB at S$655,000. Bedok came to S$582,500 in the transaction file, compared with S$580,000 in the published table. A second check of the public records returned 92 sales (24 in October, 20 in November and 48 in December). In price order, sales 46 and 47 were S$580,000 and S$585,000. Their midpoint reproduces the transaction median. Screening the flat model labels for “terrace” and “converted” removed zero records. Rounding the midpoint to the nearest hundred leaves it unchanged. The published figure equals the lower middle observation, but the available evidence does not establish which transactions or median convention HDB used for this cell. [HDB quarterly median prices, Q4 2025](https://www.hdb.gov.sg/-/media/doc/SCEG/20260123-4Q2025RPI/AnnexC.pdf)
 
 ## Data
 
@@ -50,3 +50,22 @@ python analyze_price_mix.py "ResaleflatpricesbasedonregistrationdatefromJan2017o
 ```
 
 The first command checks the source snapshot and prints the quarterly medians and the Bedok summary. The second writes the town comparison and flat-type breakdown to `results/`. If the source checksum differs, the scripts report the difference and continue with the file you supplied.
+
+To inspect the Bedok counts, flat models and middle prices, run:
+
+```bash
+python check_bedok_median.py "ResaleflatpricesbasedonregistrationdatefromJan2017onwards.csv"
+```
+
+To rebuild the figure from the included town summary, use Python 3.10 or later and run:
+
+```bash
+python -m pip install -r requirements-plot.txt
+python plot_price_growth.py
+```
+
+The plot reads `results/town_price_mix.csv` and writes `figures/hdb_price_growth_by_town.png`. Use `--input` and `--output` for other paths.
+
+## Licence
+
+Project code is available under the [MIT License](LICENSE). The results and figure contain information from HDB's [resale flat price dataset](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view), accessed on 8 December 2026 and made available under the [Singapore Open Data Licence](https://data.gov.sg/open-data-licence).
