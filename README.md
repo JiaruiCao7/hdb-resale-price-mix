@@ -26,6 +26,20 @@ Each town in the comparison chart had at least 20 sales in each flat type in bot
 
 Even within one flat type, the homes sold can differ in floor area, storey and remaining lease. A change in the four-room average tells me about the homes that sold that year. Estimating how much an individual flat gained in value would take a different analysis.
 
+## Does the order of the calculation matter?
+
+Both prices and sales shares changed between 2024 and 2025. I checked how much the answer depends on which change I apply first. The original calculation values each flat type’s change in sales share at its 2025 average price. The alternative values the same shift at its 2024 price. Both use the town’s 2024 average price to express the contribution in percentage points.
+
+| Town | Mix contribution at 2025 prices | At 2024 prices |
+|---|---:|---:|
+| Toa Payoh | +4.40 pp | +4.29 pp |
+| Clementi | +4.38 pp | +3.55 pp |
+| Marine Parade | +3.56 pp | +3.96 pp |
+
+The contribution kept its sign in all 24 eligible towns. Toa Payoh had the largest absolute contribution under both calculations, in dollars and in percentage points. Clementi and Marine Parade switched second and third place when ranked by absolute percentage points. The precise ordering depends on which year's prices value the change in shares.
+
+To reproduce the check using the two committed results tables, run `python check_mix_sensitivity.py` from the repository root. For each town the script checks that the within-type and mix contributions add up to the observed price change under both calculations, to within one cent. [Full sensitivity results](results/town_mix_sensitivity.csv)
+
 ## Data checks
 
 The source snapshot contains 52,916 valid transactions across all 24 months in 2024 and 2025. I checked the four-room median for the last quarter of 2025 in two towns. Tampines matched HDB at S$655,000. Bedok came to S$582,500 in the transaction file, compared with S$580,000 in the published table. A second check of the public records returned 92 sales (24 in October, 20 in November and 48 in December). In price order, sales 46 and 47 were S$580,000 and S$585,000. Their midpoint reproduces the transaction median. Screening the flat model labels for “terrace” and “converted” removed zero records. Rounding the midpoint to the nearest hundred leaves it unchanged. The published figure equals the lower middle observation, but the available evidence does not establish which transactions or median convention HDB used for this cell. [HDB quarterly median prices, Q4 2025](https://www.hdb.gov.sg/-/media/doc/SCEG/20260123-4Q2025RPI/AnnexC.pdf)
