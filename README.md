@@ -1,8 +1,8 @@
 # HDB resale prices: How much does the flat-type mix matter?
 
-If five-room flats accounted for a larger share of sales in Bedok in 2025, the town's average resale price could rise even if prices stayed the same within each flat type. What would the 2025 average look like if three-, four- and five-room flats had sold in the same proportions as in 2024?
+In Bedok, the average resale price rose for three-, four- and five-room flats. Five-room flats were the most expensive of the three, and their share of sales fell. How much more would the town average have risen if the mix had stayed the same?
 
-[Read the short report · Did four-room flats in Geylang get cheaper?](docs/report.md) · [Technical report (PDF)](docs/HDB_Technical_Report.pdf)
+[Read the short report · Did four-room flats in Geylang get cheaper?](docs/report.md) · [Technical report (10-page PDF)](docs/HDB_Technical_Report.pdf) · [What if I leave out one street?](docs/street_check.md)
 
 ## Findings
 

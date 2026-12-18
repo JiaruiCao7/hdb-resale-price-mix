@@ -1,6 +1,6 @@
 # Did four-room flats in Geylang get cheaper?
 
-*Jiarui Cao · 10 December 2026*
+*Jiarui Cao · 10 December 2026 · Updated 18 December 2026*
 
 In 2025, the average price per square metre of a four-room flat rose 3.75% on Circuit Road. Across the other 16 streets in Geylang combined, it rose 2.09%.
 
@@ -27,6 +27,12 @@ For each four-room sale, I divided the price by the floor area. Then I averaged 
 Circuit Road accounted for **94 of 248 sales** in 2024 and **62 of 227** in 2025. The more expensive group went from 38% of sales to 27%. That was enough to pull the overall average down.
 
 When I held each of the 17 streets at its 2024 share, the average **rose 4.33%**.
+
+## What if I leave Circuit Road out?
+
+The other 16 streets rose 2.09% as a group. Keeping their own 2024 shares, I get a rise of 4.83%. I repeated that calculation once for every street. Circuit Road was the only omission that turned the observed fall into a rise. The fixed-share comparison stayed positive all 17 times.
+
+[Read the street check](street_check.md) · [Full technical report, including the check on page 10](HDB_Technical_Report.pdf)
 
 If I were looking at a four-room flat on Circuit Road, I’d start with recent sales on that street and check how much lease was left. The town average can’t tell me whether that particular flat got cheaper.
 
